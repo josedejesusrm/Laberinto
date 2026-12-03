@@ -1,7 +1,20 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SelectLevel : MonoBehaviour
 {
+    public void OnButtonClickFirstLvl()
+    {
+        SceneManager.LoadScene("LevelOneScene");
+    }
+    public void OnButtonClickSecondLvl()
+    {
+        SceneManager.LoadScene("LevelTwoScene");
+    }
+    public void OnButtonClickWelcomeScene()
+    {
+        SceneManager.LoadScene("WelcomeScene");
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -8,6 +8,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WelcomeScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/SelectLevelScene.unity
+    guid: 4840c104dae7ca347b1935838ae4186a
+  - enabled: 1
+    path: Assets/Scenes/LevelOneScene.unity
+    guid: 09023efb5fc46f541ac754c0f2bebae9
+  - enabled: 1
+    path: Assets/Scenes/LevelTwoScene.unity
+    guid: 188ab6737d4021242961de54f915c2a9
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
