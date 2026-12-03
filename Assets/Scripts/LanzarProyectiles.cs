@@ -2,15 +2,18 @@ using UnityEngine;
 
 public class LanzarProyectiles : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject proyectilPrefab;
+    public Transform puntoDisparo;
+    public float intervalo = 2f;
+    
     void Start()
     {
-        
+        InvokeRepeating("Disparar", 1f, intervalo);
     }
 
-    // Update is called once per frame
-    void Update()
+    void Disparar()
     {
-        
+        Instantiate(proyectilPrefab, puntoDisparo.position, puntoDisparo.rotation);
     }
+    
 }
