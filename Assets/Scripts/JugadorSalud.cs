@@ -21,7 +21,7 @@ public class JugadorSalud : MonoBehaviour
 
         if (escudoActivo)
         {
-            escudoActual = Mathf.Max(0, escudoActual -puntosEscudo);
+            escudoActual = Mathf.Max(0, escudoActual - puntosEscudo);
         }
         else
         {
