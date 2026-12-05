@@ -11,6 +11,10 @@ public class SelectLevel : MonoBehaviour
     {
         SceneManager.LoadScene("LevelTwoScene");
     }
+    public void OnButtonClickThirdLvl()
+    {
+        SceneManager.LoadScene("LevelThreeScene");
+    }
     public void OnButtonClickWelcomeScene()
     {
         SceneManager.LoadScene("WelcomeScene");

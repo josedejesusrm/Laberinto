@@ -1443,7 +1443,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 128034936}
         m_TargetAssemblyTypeName: SelectLevel, Assembly-CSharp
-        m_MethodName: OnButtonClickSecondLvl
+        m_MethodName: OnButtonClickThirdLvl
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
