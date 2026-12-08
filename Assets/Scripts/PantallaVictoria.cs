@@ -10,8 +10,8 @@ public class PantallaVictoria : MonoBehaviour
     void Start()
     {
         DatosPartida.GuardarRecord();
-        textoPuntos.text = "Puntuación final: " + DatosPartida.puntos;
-        textoRecord.text = "Récord: " + DatosPartida.ObtenerRecord();
+        textoPuntos.text = "Puntos finales: " + DatosPartida.puntos;
+        textoRecord.text = "Mejor puntaje: " + DatosPartida.ObtenerRecord();
     }
 
     public void JugarDeNuevo()

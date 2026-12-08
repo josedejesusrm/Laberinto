@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LevelThreeScene.unity
     guid: 1881492623828a148b5c58548f73cb54
+  - enabled: 1
+    path: Assets/Scenes/GameOverScene.unity
+    guid: 7ef882d064841eb4eaabc31a0a9e8abd
+  - enabled: 1
+    path: Assets/Scenes/VictoryScene.unity
+    guid: 7a25a13727ec2534da8e686645fe47d9
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
