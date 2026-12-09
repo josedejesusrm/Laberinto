@@ -18,6 +18,14 @@ public class JugadorSalud : MonoBehaviour
     {
         // Se guarda el nivel actual para que la pantalla de derrota sepa cuál reiniciar
         DatosPartida.ultimoNivel = SceneManager.GetActiveScene().name;
+        DatosPartida.puntosAlEntrar = DatosPartida.puntos;
+
+        // Si viene de otro nivel por el portal, conserva sus vidas y escudo
+        if (DatosPartida.vidas > 0)
+        {
+            vidas = DatosPartida.vidas;
+            escudoActual = DatosPartida.escudo;
+        }
     }
 
     void Update()

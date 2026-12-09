@@ -7,6 +7,13 @@ public static class DatosPartida
     public static string ultimoNivel = "LevelOneScene";
     public static int puntos = 0;
 
+    // Vidas y escudo con los que se entra al siguiente nivel (-1 = usar los del Inspector)
+    public static int vidas = -1;
+    public static int escudo = -1;
+
+    // Puntos que se tenían al entrar al nivel, para restaurarlos al reintentar
+    public static int puntosAlEntrar = 0;
+
     // Guarda el puntaje más alto en el disco con PlayerPrefs
     // para que se conserve aunque se cierre el juego.
     public static void GuardarRecord()
@@ -26,6 +33,9 @@ public static class DatosPartida
     public static void ReiniciarPartida()
     {
         puntos = 0;
+        puntosAlEntrar = 0;
+        vidas = -1;
+        escudo = -1;
         ultimoNivel = "LevelOneScene";
     }
 }

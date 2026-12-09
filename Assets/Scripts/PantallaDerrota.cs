@@ -13,6 +13,8 @@ public class PantallaDerrota : MonoBehaviour
 
     public void Reintentar()
     {
+        // Se quitan los puntos ganados en el intento perdido
+        DatosPartida.puntos = DatosPartida.puntosAlEntrar;
         SceneManager.LoadScene(DatosPartida.ultimoNivel);
     }
 

@@ -17,6 +17,7 @@ public class HUDVidas : MonoBehaviour
 
     void Update()
     {
-        textoVidas.text = "Vidas: " + jugador.vidas + "   Escudo: " + jugador.escudoActual;
+        textoVidas.text = "Vidas: " + jugador.vidas + "   Escudo: " + jugador.escudoActual
+                         + "   Puntos: " + DatosPartida.puntos;
     }
 }

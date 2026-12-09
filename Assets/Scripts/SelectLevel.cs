@@ -5,14 +5,17 @@ public class SelectLevel : MonoBehaviour
 {
     public void OnButtonClickFirstLvl()
     {
+        DatosPartida.ReiniciarPartida();
         SceneManager.LoadScene("LevelOneScene");
     }
     public void OnButtonClickSecondLvl()
     {
+        DatosPartida.ReiniciarPartida();
         SceneManager.LoadScene("LevelTwoScene");
     }
     public void OnButtonClickThirdLvl()
     {
+        DatosPartida.ReiniciarPartida();
         SceneManager.LoadScene("LevelThreeScene");
     }
     public void OnButtonClickWelcomeScene()
