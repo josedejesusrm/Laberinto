@@ -16,6 +16,7 @@ public class JugadorMovimiento : MonoBehaviour
 
     void Update()
     {
+        if (MenuPausa.juegoPausado) return;
         direccion.x = Input.GetAxisRaw("Horizontal");
         direccion.y = Input.GetAxisRaw("Vertical");
         direccion = direccion.normalized;

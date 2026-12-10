@@ -10,7 +10,7 @@ public class HUDVidas : MonoBehaviour
     {
         // Si no se asignaron en el Inspector, se buscan automáticamente
         if (jugador == null)
-            jugador = FindFirstObjectByType<JugadorSalud>();
+            jugador = FindAnyObjectByType<JugadorSalud>();
         if (textoVidas == null)
             textoVidas = GetComponent<TMP_Text>();
     }

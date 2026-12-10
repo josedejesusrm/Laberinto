@@ -7,20 +7,23 @@ public class JugadorSalud : MonoBehaviour
     public int vidasMaximas = 5;
     public int escudoActual = 50;
     public float tiempoInvulnerable = 1f;
-    public float esperaAntesDeDerrota = 1f;
+    public float esperaAntesDeDerrota = 0.5f;
 
     public bool escudoActivo { get; private set; }
     public bool muerto { get; private set; }
 
+    // true durante el tiempo de invulnerabilidad después de perder una vida
+    // (lo usa JugadorAnimacion para mostrar las animaciones de daño)
+    public bool recibiendoDano => Time.time < finAnimacionDano;
+
     private float proximoDano;
+    private float finAnimacionDano;
 
     void Start()
     {
-        // Se guarda el nivel actual para que la pantalla de derrota sepa cuál reiniciar
         DatosPartida.ultimoNivel = SceneManager.GetActiveScene().name;
         DatosPartida.puntosAlEntrar = DatosPartida.puntos;
 
-        // Si viene de otro nivel por el portal, conserva sus vidas y escudo
         if (DatosPartida.vidas > 0)
         {
             vidas = DatosPartida.vidas;
@@ -30,6 +33,7 @@ public class JugadorSalud : MonoBehaviour
 
     void Update()
     {
+        if (MenuPausa.juegoPausado) return;
         escudoActivo = !muerto && Input.GetKey(KeyCode.LeftShift) && escudoActual > 0;
     }
 
@@ -46,7 +50,8 @@ public class JugadorSalud : MonoBehaviour
         else
         {
             vidas--;
-            Debug.Log("Daño recibido. Vidas restantes: " + vidas);
+            finAnimacionDano = Time.time + tiempoInvulnerable;
+            //Debug.Log("Daño recibido. Vidas restantes: " + vidas);
             if (vidas <= 0)
             {
                 vidas = 0;

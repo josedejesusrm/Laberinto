@@ -13,6 +13,14 @@ public class JugadorAnimacion : MonoBehaviour
     public string escudoArriba = "EscudoArriba";
     public string escudoLado = "EscudoLado";
 
+    // Se usan mientras el jugador acaba de perder una vida (tiempo de invulnerabilidad)
+    public string damageIdleAbajo = "DamageIdleAbajo";
+    public string damageIdleArriba = "DamageIdleArriba";
+    public string damageIdleLado = "DamageIdleLado";
+    public string damageCorrerAbajo = "DamageCorrerAbajo";
+    public string damageCorrerArriba = "DamageCorrerArriba";
+    public string damageCorrerLado = "DamageCorrerLado";
+
     private Animator animator;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -31,6 +39,7 @@ public class JugadorAnimacion : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (MenuPausa.juegoPausado) return;
         Vector2 v = rb.linearVelocity;
         bool seMueve = v.sqrMagnitude > 0.01f;
 
@@ -60,6 +69,15 @@ public class JugadorAnimacion : MonoBehaviour
                 nuevo = escudoArriba;
             else
                 nuevo = escudoAbajo;
+        }
+        else if (salud.recibiendoDano)
+        {
+            if (mirando == "lado")
+                nuevo = seMueve ? damageCorrerLado : damageIdleLado;
+            else if (mirando == "arriba")
+                nuevo = seMueve ? damageCorrerArriba : damageIdleArriba;
+            else
+                nuevo = seMueve ? damageCorrerAbajo : damageIdleAbajo;
         }
         else
         {

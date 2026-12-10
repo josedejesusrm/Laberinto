@@ -25,8 +25,8 @@ public class Portal : MonoBehaviour
         // Si el nivel no tiene reliquias, el portal empieza abierto
         if (totalReliquias == 0)
             Abrir();
-        else
-            sr.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);   // apagado
+        //else
+        //    sr.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);   // apagado
 
         ActualizarTexto();
     }
