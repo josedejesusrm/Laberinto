@@ -11,6 +11,8 @@ public class Portal : MonoBehaviour
     public float velocidadGiro = 90f;
     public TMP_Text textoObjetivo;
 
+    Scene escenaActual;
+
     private int totalReliquias;
     private int reliquiasRecogidas;
     private bool abierto;
@@ -20,14 +22,17 @@ public class Portal : MonoBehaviour
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
+        escenaActual = SceneManager.GetActiveScene();
         totalReliquias = FindObjectsByType<Reliquia>().Length;
 
         // Si el nivel no tiene reliquias, el portal empieza abierto
         if (totalReliquias == 0)
             Abrir();
-        //else
-        //    sr.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);   // apagado
-
+        // Si la escena actual es la 1 o la 2
+        else if (escenaActual.name == "LevelOneScene" || escenaActual.name == "LevelTwoScene")
+            sr.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);   // apagado
+        else if (escenaActual.name == "LevelThreeScene")
+            sr.enabled = false;
         ActualizarTexto();
     }
 
@@ -52,6 +57,7 @@ public class Portal : MonoBehaviour
     void Abrir()
     {
         abierto = true;
+        sr.enabled = true;
         sr.color = Color.white;
     }
 
