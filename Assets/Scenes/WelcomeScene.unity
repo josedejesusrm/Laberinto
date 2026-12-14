@@ -252,7 +252,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Desarrollado por:\n(Nombre 1)\n(Nombre 2)\n\nMateria: Graficaci\xF3n\n(Instituci\xF3n)  -  (A\xF1o)\n\nM\xFAsica y sonidos: (fuentes)"
+  m_text: "Desarrollado por:\nAbraham Morgan Camacho\nJose de Jesus Rodriguez Montoya\n\nMateria: Graficaci\xF3n\nITSG -  2026\nGrupo: ISC 501\n\nM\xFAsica y sonidos:\nfreesound.com\nyoutube.com\naudacity"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b7eafe70c79e4784eb841be08fcc96a7, type: 2}
   m_sharedMaterial: {fileID: 1631662081864699113, guid: b7eafe70c79e4784eb841be08fcc96a7, type: 2}
