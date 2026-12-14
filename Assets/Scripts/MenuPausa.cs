@@ -34,6 +34,8 @@ public class MenuPausa : MonoBehaviour
     {
         // No se pausa si el jugador ya murió (va camino a la pantalla de derrota)
         if (jugador != null && jugador.muerto) return;
+        // Tampoco durante el fundido a negro entre niveles
+        if (Transicion.enCurso) return;
 
         juegoPausado = true;
         Time.timeScale = 0f;
@@ -59,11 +61,11 @@ public class MenuPausa : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void IrAlMenu()
+    public void GoToNiveles()
     {
         Reanudar();
         DatosPartida.ReiniciarPartida();
-        SceneManager.LoadScene("WelcomeScene");
+        SceneManager.LoadScene("SelectLevelScene");
     }
 
     // Seguridad: si la escena se cierra estando en pausa, el tiempo no se queda congelado

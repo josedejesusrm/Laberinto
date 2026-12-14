@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 
 // Parte del Núcleo de Luz. Al tocarla, el jugador gana puntos
 // y el portal del nivel cuenta una reliquia más.
@@ -10,6 +12,8 @@ public class Reliquia : MonoBehaviour
 
     private Vector3 posicionInicial;
     private Portal portal;
+
+    public AudioSource sonidoRecogerRelic;
 
     void Start()
     {
@@ -32,7 +36,26 @@ public class Reliquia : MonoBehaviour
             DatosPartida.puntos += puntos;
             if (portal != null)
                 portal.ReliquiaRecogida();
-            Destroy(gameObject);
+
+            StartCoroutine(playRelicObtained());
         }
+    }
+
+    // La reliquia desaparece de inmediato, pero el objeto se destruye hasta que
+    // termina el sonido (si se destruye antes, su AudioSource se corta al instante).
+    IEnumerator playRelicObtained()
+    {
+        // Se oculta y deja de detectar al jugador para no recogerla dos veces
+        GetComponent<SpriteRenderer>().enabled = false;
+        GetComponent<Collider2D>().enabled = false;
+
+        if (sonidoRecogerRelic != null)
+        {
+            sonidoRecogerRelic.Play();
+            while (sonidoRecogerRelic.isPlaying)
+                yield return null;
+        }
+
+        Destroy(gameObject);
     }
 }

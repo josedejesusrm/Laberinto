@@ -6,6 +6,7 @@ public class JugadorSalud : MonoBehaviour
     public int vidas = 3;
     public int vidasMaximas = 5;
     public int escudoActual = 50;
+    public int escudoMaximo = 50;
     public float tiempoInvulnerable = 1f;
     public float esperaAntesDeDerrota = 0.5f;
 
@@ -29,6 +30,9 @@ public class JugadorSalud : MonoBehaviour
             vidas = DatosPartida.vidas;
             escudoActual = DatosPartida.escudo;
         }
+
+        // El escudo nunca supera el máximo (la barra del HUD se calcula con este valor)
+        escudoActual = Mathf.Min(escudoActual, escudoMaximo);
     }
 
     void Update()

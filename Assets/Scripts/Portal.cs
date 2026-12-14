@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -10,6 +11,16 @@ public class Portal : MonoBehaviour
     public int puntosAlCompletar = 500;
     public float velocidadGiro = 90f;
     public TMP_Text textoObjetivo;
+    public HUDReliquias hudReliquias;   // si está vacío se busca en la escena
+    public AvisoTemporal aviso;         // si está vacío se busca en la escena
+    public FlechaPortal flecha;         // si está vacío se busca en la escena
+    public string mensajeAbierto = "¡El portal se ha abierto!";
+    public AudioSource transportando;
+
+    [Header("Transición al entrar")]
+    public float duracionAbsorcion = 1f;       // segundos que tarda el jugador en "entrar" al portal
+    public float velocidadGiroJugador = 360f;  // giro del jugador mientras entra
+    public float duracionFundido = 0.8f;       // segundos del fundido a negro (y del regreso desde negro)
 
     Scene escenaActual;
 
@@ -19,11 +30,21 @@ public class Portal : MonoBehaviour
     private bool usado;
     private SpriteRenderer sr;
 
+
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
         escenaActual = SceneManager.GetActiveScene();
         totalReliquias = FindObjectsByType<Reliquia>().Length;
+
+        if (hudReliquias == null)
+            hudReliquias = FindAnyObjectByType<HUDReliquias>();
+        if (hudReliquias != null)
+            hudReliquias.Crear(totalReliquias);
+        if (aviso == null)
+            aviso = FindAnyObjectByType<AvisoTemporal>(FindObjectsInactive.Include);
+        if (flecha == null)
+            flecha = FindAnyObjectByType<FlechaPortal>(FindObjectsInactive.Include);
 
         // Si el nivel no tiene reliquias, el portal empieza abierto
         if (totalReliquias == 0)
@@ -59,14 +80,29 @@ public class Portal : MonoBehaviour
         abierto = true;
         sr.enabled = true;
         sr.color = Color.white;
+
+        // Avisar al jugador: ícono del HUD, letrero temporal y flecha hacia la salida
+        if (hudReliquias != null)
+            hudReliquias.PortalAbierto();
+        if (flecha != null)
+            flecha.Activar(transform);
+        // El letrero solo sale si se abrió por juntar reliquias (no al iniciar un nivel sin reliquias)
+        if (aviso != null && totalReliquias > 0)
+            aviso.Mostrar(mensajeAbierto);
     }
 
     void ActualizarTexto()
     {
+        // Íconos de reliquias (gris = pendiente, color normal = recogida)
+        if (hudReliquias != null)
+            hudReliquias.Actualizar(reliquiasRecogidas);
+
         if (textoObjetivo == null) return;
 
         if (abierto)
             textoObjetivo.text = "Objetivo: entra al portal";
+        else if (hudReliquias != null)
+            textoObjetivo.text = "Reliquias:";
         else
             textoObjetivo.text = "Reliquias: " + reliquiasRecogidas + " / " + totalReliquias;
     }
@@ -85,6 +121,38 @@ public class Portal : MonoBehaviour
         if (siguienteEscena == "VictoryScene")
             DatosPartida.GuardarRecord();
 
-        SceneManager.LoadScene(siguienteEscena);
+        StartCoroutine(EntrarAlPortal(salud));
+    }
+
+    // El jugador es "absorbido" por el portal (se mueve al centro, gira y se encoge)
+    // y después la pantalla se funde a negro y se carga el siguiente nivel.
+    IEnumerator EntrarAlPortal(JugadorSalud salud)
+    {
+        GameObject jugador = salud.gameObject;
+
+        // El jugador deja de moverse y ya no puede recibir daño (sin collider las trampas no lo detectan)
+        jugador.GetComponent<JugadorMovimiento>().enabled = false;
+        Rigidbody2D rbJugador = jugador.GetComponent<Rigidbody2D>();
+        rbJugador.linearVelocity = Vector2.zero;
+        rbJugador.simulated = false;
+        jugador.GetComponent<Collider2D>().enabled = false;
+
+
+        Vector3 posInicial = jugador.transform.position;
+        Vector3 escalaInicial = jugador.transform.localScale;
+
+        transportando.Play();
+        for (float t = 0; t < duracionAbsorcion; t += Time.deltaTime)
+        {
+            float p = t / duracionAbsorcion;
+            Vector3 destino = new Vector3(transform.position.x, transform.position.y, posInicial.z);
+            jugador.transform.position = Vector3.Lerp(posInicial, destino, p);
+            jugador.transform.localScale = Vector3.Lerp(escalaInicial, Vector3.zero, p);
+            jugador.transform.Rotate(0, 0, -velocidadGiroJugador * Time.deltaTime);
+            yield return null;
+        }
+        jugador.transform.localScale = Vector3.zero;
+
+        Transicion.CargarEscena(siguienteEscena, duracionFundido, duracionFundido);
     }
 }
