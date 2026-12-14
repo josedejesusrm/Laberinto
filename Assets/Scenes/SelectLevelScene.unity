@@ -264,6 +264,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 639198690761907887, guid: df11247e92e7fe74b96246e929e05da6, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 3493abd298ac4284b80516e97c401b0b, type: 3}
     - target: {fileID: 1334291479027230601, guid: df11247e92e7fe74b96246e929e05da6, type: 3}
       propertyPath: m_Name
       value: Musica
