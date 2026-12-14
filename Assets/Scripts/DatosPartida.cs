@@ -25,6 +25,30 @@ public static class DatosPartida
         }
     }
 
+    // Número de nivel a partir del nombre de la escena (0 si no es un nivel)
+    public static int NumeroDeNivel(string escena)
+    {
+        if (escena == "LevelOneScene") return 1;
+        if (escena == "LevelTwoScene") return 2;
+        if (escena == "LevelThreeScene") return 3;
+        return 0;
+    }
+
+    // Nivel más alto que el jugador ya puede elegir en "Elegir Nivel" (se guarda en el disco)
+    public static int NivelDesbloqueado()
+    {
+        return PlayerPrefs.GetInt("NivelDesbloqueado", 1);
+    }
+
+    public static void DesbloquearNivel(int nivel)
+    {
+        if (nivel > NivelDesbloqueado())
+        {
+            PlayerPrefs.SetInt("NivelDesbloqueado", nivel);
+            PlayerPrefs.Save();
+        }
+    }
+
     public static int ObtenerRecord()
     {
         return PlayerPrefs.GetInt("Record", 0);

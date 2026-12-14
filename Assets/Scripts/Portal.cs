@@ -120,6 +120,8 @@ public class Portal : MonoBehaviour
 
         if (siguienteEscena == "VictoryScene")
             DatosPartida.GuardarRecord();
+        else
+            DatosPartida.DesbloquearNivel(DatosPartida.NumeroDeNivel(siguienteEscena));
 
         StartCoroutine(EntrarAlPortal(salud));
     }

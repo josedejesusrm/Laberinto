@@ -61,11 +61,11 @@ public class MenuPausa : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void GoToNiveles()
+    public void IrAlMenu()
     {
         Reanudar();
         DatosPartida.ReiniciarPartida();
-        SceneManager.LoadScene("SelectLevelScene");
+        SceneManager.LoadScene("WelcomeScene");
     }
 
     // Seguridad: si la escena se cierra estando en pausa, el tiempo no se queda congelado
