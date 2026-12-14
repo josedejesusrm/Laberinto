@@ -7,9 +7,12 @@ public class VidaExtra : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         JugadorSalud salud = collision.GetComponent<JugadorSalud>();
-        if (salud != null)
+        // Solo el jugador (vivo) puede recogerla; las flechas o troncos que la toquen no hacen nada
+        if (salud != null && !salud.muerto)
+        {
             salud.GanarVida();
-        StartCoroutine(playVidaExtraObtained());
+            StartCoroutine(playVidaExtraObtained());
+        }
     }
     IEnumerator playVidaExtraObtained()
     {
